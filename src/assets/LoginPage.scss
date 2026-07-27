@@ -1,0 +1,245 @@
+$font-main: "Manrope", sans-serif;
+
+:root {
+  --page-background: #0f172a;
+  --card-background: #192740;
+  --input-background: #0f192c;
+
+  --text-main: #f8fafc;
+  --text-secondary: #94a3b8;
+
+  --blue: #2563eb;
+  --purple: #8b5cf6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: $font-main;
+}
+
+.login-page {
+  position: relative;
+
+  min-height: 100vh;
+  padding: 2rem;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+  background: var(--page-background);
+
+  &::before,
+  &::after {
+    content: "";
+
+    position: absolute;
+    width: 22rem;
+    height: 22rem;
+
+    border-radius: 50%;
+    filter: blur(7rem);
+    opacity: 0.2;
+
+    pointer-events: none;
+  }
+
+  &::before {
+    top: -8rem;
+    left: -8rem;
+    background: var(--blue);
+  }
+
+  &::after {
+    right: -7rem;
+    bottom: -10rem;
+    background: var(--purple);
+  }
+}
+
+.brand {
+  position: absolute;
+  top: 1.5rem;
+  left: 2.5rem;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+
+  color: var(--text-main);
+  font-size: 0.9rem;
+  font-weight: 700;
+
+  &__logo {
+    width: 2rem;
+    height: 2rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue), var(--purple));
+
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+}
+
+.login-card {
+  position: relative;
+  z-index: 1;
+
+  width: min(100%, 24.5rem);
+  min-height: 28rem;
+  padding: 1.6rem 2.2rem;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  border: 0.0625rem solid #334155;
+  border-radius: 1.1rem;
+  background: var(--card-background);
+
+  box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.2);
+}
+
+.welcome-badge {
+  width: 8.2rem;
+  padding: 0.35rem 0.7rem;
+  margin-bottom: 1rem;
+
+  border: 0.0625rem solid var(--purple);
+  border-radius: 2rem;
+  background: rgba(139, 92, 246, 0.08);
+
+  color: var(--purple);
+  text-align: center;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.login-card__heading {
+  margin-bottom: 1.4rem;
+  text-align: center;
+
+  h1 {
+    margin: 0 0 0.4rem;
+
+    color: var(--text-main);
+    font-size: 1.45rem;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 0;
+
+    color: var(--text-secondary);
+    font-size: 0.65rem;
+  }
+}
+
+form {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+
+    color: #cbd5e1;
+    font-size: 0.9rem;
+  }
+
+  input {
+    width: 100%;
+    height: 2.7rem;
+    padding: 0 0.9rem;
+
+    border: 0.0625rem solid #334155;
+    border-radius: 0.55rem;
+    outline: none;
+
+    background: var(--input-background);
+    color: var(--text-main);
+
+    font: inherit;
+    font-size: 0.8rem;
+
+    &::placeholder {
+      color: #64748b;
+    }
+
+    &:focus {
+      border-color: var(--purple);
+    }
+  }
+
+  button {
+    width: 100%;
+    height: 2.1rem;
+    margin-top: 1rem;
+
+    border: none;
+    border-radius: 0.55rem;
+
+    background: linear-gradient(90deg, var(--blue), var(--purple));
+    color: white;
+
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    &:hover {
+      opacity: 0.9;
+    }
+  }
+}
+
+.register-link {
+  margin-top: 1rem;
+
+  color: #3b82f6;
+  font-size: 0.7rem;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.error-message {
+  margin-top: 0.8rem;
+
+  color: #f87171;
+  font-size: 0.7rem;
+}
+
+@media (max-width: 37.5rem) {
+  .login-page {
+    padding: 5rem 1rem 2rem;
+  }
+
+  .brand {
+    top: 1.25rem;
+    left: 1.25rem;
+  }
+
+  .login-card {
+    min-height: auto;
+    padding: 1.5rem;
+  }
+}

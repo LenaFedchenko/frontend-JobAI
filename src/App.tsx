@@ -1,0 +1,23 @@
+import { Routes, Route } from "react-router"
+import ApplicationPage from './pages/ApplicationsPage'
+import DashboardPage from './pages/DashboardPage'
+import LoginPage from './pages/LoginPage'
+import RegisterPage from './pages/RegisterPage'
+import ResumesPage from './pages/ResumesPage'
+import VacanciesPage from './pages/VacanciesPage'
+
+function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<LoginPage />} />
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="/register" element={<RegisterPage />} />
+      <Route path="/dashboard" element={<DashboardPage />} />
+      <Route path="/vacancies" element={<VacanciesPage />} />
+      <Route path="/resumes" element={<ResumesPage />} />
+      <Route path="/applications" element={<ApplicationPage />} />
+  </Routes>
+  )
+}
+
+export default App
