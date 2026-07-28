@@ -1,8 +1,9 @@
 import { useState, type FormEvent } from "react"
 import { Link, useNavigate } from "react-router"
 import { registerInfo } from "../api/registerApi"
-import "../assets/LoginPage.scss"
+import "../assets/css/LoginPage.scss"
 import { authInfo } from "../api/authApi"
+import Sidebar from "../components/Sidebar"
 
 function RegisterPage() {
     const navigate = useNavigate()
@@ -12,6 +13,7 @@ function RegisterPage() {
     const [password, setPassword] = useState("")
     const [confirm, setConfirmPassword] = useState("")
     const [error, setError] = useState("")
+    const [isSidebarOpen, setIsSidebarOpen] = useState(false)
 
     async function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault()
@@ -38,9 +40,10 @@ function RegisterPage() {
     return (
         <main className="login-page">
         <div className="brand">
-            <div className="brand__logo">J</div>
+            <button className="brand__logo" onClick={() => setIsSidebarOpen((prev) => !prev)}>J</button>
             <span>JobPilot AI</span>
         </div>
+        {isSidebarOpen && <Sidebar />}
 
         <section className="login-card">
             <div className="welcome-badge">
