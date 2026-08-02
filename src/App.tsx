@@ -6,6 +6,7 @@ import RegisterPage from './pages/RegisterPage'
 import ResumesPage from './pages/ResumesPage'
 import VacanciesPage from './pages/VacanciesPage'
 import VacancyDetailsPage from './pages/OpenVacancy'
+import AnalysingPage from "./pages/AnalysingPage"
 
 function App() {
   return (
@@ -18,6 +19,7 @@ function App() {
       <Route path="/vacancies/:id" element={<VacancyDetailsPage />} />
       <Route path="/resumes" element={<ResumesPage />} />
       <Route path="/applications" element={<ApplicationPage />} />
+      <Route path="/analysing" element={<AnalysingPage />} />
   </Routes>
   )
 }

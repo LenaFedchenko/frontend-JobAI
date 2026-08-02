@@ -5,7 +5,7 @@ type RegisterResponse = {
 type ErrorResponse = {
     detail?: string
 }
-type FunctionRegister = (
+export type FunctionRegister = (
     email: string, 
     password: string, 
     confirm: string,
