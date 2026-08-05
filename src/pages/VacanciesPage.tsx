@@ -59,7 +59,7 @@ function VacanciesPage() {
                     </p>
                 </div>
 
-                <button type="button" className="add-job">
+                <button type="button" className="add-job" onClick={() => navigate(`/vacancies/create`)}>
                     Add job
                 </button>
             </div>

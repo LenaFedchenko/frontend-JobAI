@@ -5,8 +5,10 @@
     width: 20.375rem;
     min-height: 100vh;
     padding: 2.5rem 1.625rem;
-    background-color: #101e36;
+    border-right: 0.0625rem solid #c4ddbd;
+    background: #e4f2da;
     box-sizing: border-box;
+    box-shadow: 0.5rem 0 1.4rem rgba(91, 127, 79, 0.08);
 }
 
 .sidebar__nav {
@@ -23,10 +25,11 @@
     width: 100%;
     min-height: 3.875rem;
     padding: 0 1.5rem;
-    border-radius: 1rem;
+    border: 0.0625rem solid transparent;
+    border-radius: 0.6rem;
     box-sizing: border-box;
 
-    color: #93a1b9;
+    color: #5e7258;
     text-decoration: none;
     font-size: 1.125rem;
     font-weight: 600;
@@ -37,43 +40,36 @@
         transform 0.25s ease;
 
     &:hover {
-        color: #ffffff;
-        background-color: rgba(255, 255, 255, 0.06);
-        transform: translateX(0.25rem);
+        border-color: #c4ddbd;
+        color: #26352a;
+        background-color: #f4fbef;
+        transform: translateX(0.12rem);
     }
 }
 
 .sidebar__link--active {
-    color: #ffffff;
-    background: linear-gradient(
-        90deg,
-        #3265f3 0%,
-        #565ff5 50%,
-        #814bf1 100%
-    );
+    border-color: #77b880;
+    color: #26352a;
+    background: #8fca93;
 
-    box-shadow: 0 0.5rem 1.5rem rgba(92, 82, 242, 0.25);
+    box-shadow: 0 0.5rem 1rem rgba(91, 127, 79, 0.14);
 
     &:hover {
-        background: linear-gradient(
-            90deg,
-            #3265f3 0%,
-            #565ff5 50%,
-            #814bf1 100%
-        );
+        border-color: #77b880;
+        background: #8fca93;
         transform: none;
     }
 }
 
 .sidebar__icon {
-    width: 0.7rem;
-    height: 0.7rem;
+    width: 1.25rem;
+    height: 1.25rem;
     flex-shrink: 0;
     object-fit: contain;
-    opacity: 0.85;
+    opacity: 0.95;
 }
 
 .sidebar__link--active .sidebar__icon {
     opacity: 1;
-    filter: brightness(0) invert(1);
+    filter: none;
 }

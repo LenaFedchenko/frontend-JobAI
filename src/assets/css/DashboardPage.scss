@@ -1,10 +1,11 @@
-$background-color: #0f172a;
-$card-color: #1e293b;
-$border-color: #334155;
-$text-color: #f8fafc;
-$secondary-text-color: #94a3b8;
-$blue-color: #3b82f6;
-$purple-color: #8b5cf6;
+$background-color: #edf7ec;
+$card-color: #fbfff9;
+$border-color: #c4ddbd;
+$text-color: #26352a;
+$secondary-text-color: #687763;
+$blue-color: #8fca93;
+$purple-color: #6aa572;
+$accent-soft: #e3f2dc;
 $font-family: "Manrope", sans-serif;
 
 * {
@@ -20,13 +21,7 @@ button {
     height: 100vh;
     overflow: hidden;
 
-    background:
-        radial-gradient(
-            circle at 85% 10%,
-            rgba(59, 130, 246, 0.13),
-            transparent 24rem
-        ),
-        $background-color;
+    background: $background-color;
 
     color: $text-color;
     font-family: $font-family;
@@ -34,7 +29,7 @@ button {
     transition: padding-left 0.3s ease;
 
     &--sidebar-open {
-        padding-left: 16rem;
+        padding-left: 20.375rem;
     }
 }
 
@@ -43,7 +38,8 @@ button {
 .dashboard-header {
     height: 5rem;
     padding-inline: clamp(1.5rem, 4vw, 5rem);
-    border-bottom: 0.0625rem solid rgba(51, 65, 85, 0.8);
+    border-bottom: 0.0625rem solid $border-color;
+    background: #e4f2da;
 
     display: flex;
     align-items: center;
@@ -59,14 +55,10 @@ button {
         height: 3rem;
         flex: 0 0 3rem;
 
-        border: none;
-        border-radius: 50%;
+        border: 0.0625rem solid $border-color;
+        border-radius: 0.6rem;
 
-        background: linear-gradient(
-            135deg,
-            $blue-color,
-            $purple-color
-        );
+        background: $blue-color;
 
         color: $text-color;
         font-size: 1.1rem;
@@ -82,8 +74,8 @@ button {
             transform: translateY(-0.1rem);
 
             box-shadow:
-                0 0.7rem 1.8rem
-                rgba(59, 130, 246, 0.3);
+                0 0.5rem 1.2rem
+                rgba(91, 127, 79, 0.14);
         }
     }
 
@@ -133,7 +125,7 @@ button {
     padding: 1rem;
 
     border: 0.0625rem solid $border-color;
-    border-radius: 0.9rem;
+    border-radius: 0.75rem;
 
     background: $card-color;
     color: $secondary-text-color;
@@ -142,8 +134,9 @@ button {
     text-align: center;
 
     &--error {
-        border-color: rgba(239, 68, 68, 0.5);
-        color: #f87171;
+        border-color: #e89d91;
+        background: #fff1ef;
+        color: #b23b2d;
     }
 }
 
@@ -162,9 +155,9 @@ button {
     &__title {
         margin: 0;
 
-        font-size: clamp(2.5rem, 4vw, 4rem);
+        font-size: 3.25rem;
         line-height: 1.05;
-        letter-spacing: -0.06rem;
+        letter-spacing: 0;
     }
 
     &__description {
@@ -174,7 +167,7 @@ button {
 
         color: $secondary-text-color;
 
-        font-size: clamp(0.95rem, 1.3vw, 1.1rem);
+        font-size: 1rem;
         line-height: 1.65;
     }
 }
@@ -190,13 +183,10 @@ button {
     padding: 0.9rem 1rem;
 
     border: 0.0625rem solid $border-color;
-    border-radius: 0.9rem;
+    border-radius: 0.75rem;
 
-    background: linear-gradient(
-        120deg,
-        rgba(30, 41, 59, 0.97),
-        rgba(38, 52, 73, 0.88)
-    );
+    background: $card-color;
+    box-shadow: 0 0.8rem 2rem rgba(91, 127, 79, 0.1);
 
     display: flex;
     align-items: center;
@@ -207,15 +197,12 @@ button {
         height: 3.5rem;
         flex: 0 0 3.5rem;
 
-        border-radius: 0.85rem;
+        border: 0.0625rem solid #77b880;
+        border-radius: 0.6rem;
 
-        background: linear-gradient(
-            135deg,
-            #25eb67,
-            #6aefdd
-        );
+        background: $blue-color;
 
-        color: $background-color;
+        color: $text-color;
 
         display: grid;
         place-items: center;
@@ -252,7 +239,7 @@ button {
     }
 
     &__label {
-        color: #818cf8;
+        color: #49794f;
 
         font-size: 0.65rem;
         font-weight: 700;
@@ -269,10 +256,10 @@ button {
         margin-left: auto;
         padding-inline: 1.2rem;
 
-        border: 0.0625rem solid $border-color;
-        border-radius: 0.65rem;
+        border: 0.0625rem solid #77b880;
+        border-radius: 0.6rem;
 
-        background: rgba(15, 23, 42, 0.55);
+        background: #ffffff;
         color: $text-color;
 
         font-size: 0.85rem;
@@ -286,7 +273,7 @@ button {
 
         &:hover {
             border-color: $blue-color;
-            background: rgba(59, 130, 246, 0.12);
+            background: $accent-soft;
         }
     }
 }
@@ -340,9 +327,10 @@ button {
     padding: 1.4rem;
 
     border: 0.0625rem solid $border-color;
-    border-radius: 1rem;
+    border-radius: 0.75rem;
 
-    background: rgba(30, 41, 59, 0.9);
+    background: $card-color;
+    box-shadow: 0 0.8rem 2rem rgba(91, 127, 79, 0.1);
 
     display: flex;
     flex-direction: column;
@@ -355,8 +343,9 @@ button {
         border-color 0.2s ease;
 
     &:hover {
-        transform: translateY(-0.15rem);
-        border-color: rgba(59, 130, 246, 0.75);
+        transform: translateY(-0.06rem);
+        border-color: #9acb9a;
+        box-shadow: 0 1rem 2.2rem rgba(91, 127, 79, 0.14);
     }
 
     h3 {
@@ -383,10 +372,10 @@ button {
 
         padding-inline: 1rem;
 
-        border: 0.0625rem solid $border-color;
-        border-radius: 0.7rem;
+        border: 0.0625rem solid #77b880;
+        border-radius: 0.6rem;
 
-        background: $background-color;
+        background: #ffffff;
         color: $text-color;
 
         font-size: 0.9rem;
@@ -401,8 +390,8 @@ button {
 
         &:hover {
             border-color: $blue-color;
-            background: rgba(59, 130, 246, 0.12);
-            transform: translateY(-0.05rem);
+            background: $accent-soft;
+            transform: translateY(-0.04rem);
         }
     }
 }
@@ -414,16 +403,11 @@ button {
 
     padding: 1.25rem 1.5rem;
 
-    border: 0.0625rem solid rgba(139, 92, 246, 0.55);
-    border-radius: 1rem;
+    border: 0.0625rem solid $border-color;
+    border-radius: 0.75rem;
 
-    background:
-        radial-gradient(
-            circle at 90% 20%,
-            rgba(139, 92, 246, 0.22),
-            transparent 15rem
-        ),
-        $card-color;
+    background: $accent-soft;
+    box-shadow: 0 0.8rem 2rem rgba(91, 127, 79, 0.1);
 
     display: flex;
     align-items: center;
@@ -436,7 +420,7 @@ button {
         max-width: 58rem;
 
         > span {
-            color: #a78bfa;
+            color: #49794f;
 
             font-size: 0.72rem;
             font-weight: 700;
@@ -447,7 +431,7 @@ button {
         h2 {
             margin: 0.45rem 0;
 
-            font-size: clamp(1.4rem, 2vw, 2rem);
+            font-size: 1.65rem;
             line-height: 1.25;
         }
 
@@ -468,19 +452,16 @@ button {
 
         padding-inline: 1.3rem;
 
-        border: none;
-        border-radius: 0.75rem;
+        border: 0.0625rem solid #77b880;
+        border-radius: 0.6rem;
 
-        background: linear-gradient(
-            90deg,
-            $blue-color,
-            $purple-color
-        );
+        background: $blue-color;
 
         color: $text-color;
 
         font-size: 0.9rem;
         font-weight: 600;
+        box-shadow: 0 0.6rem 1.2rem rgba(91, 127, 79, 0.14);
 
         cursor: pointer;
 
@@ -489,11 +470,11 @@ button {
             box-shadow 0.2s ease;
 
         &:hover {
-            transform: translateY(-0.1rem);
+            transform: translateY(-0.06rem);
 
             box-shadow:
-                0 0.7rem 1.8rem
-                rgba(139, 92, 246, 0.3);
+                0 0.75rem 1.4rem
+                rgba(91, 127, 79, 0.18);
         }
     }
 }

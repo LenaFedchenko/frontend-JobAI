@@ -10,42 +10,42 @@ type SidebarItem = {
 const sidebarItems: SidebarItem[] = [
     {
         name: "Dashboard",
-        image: "dashboard.png",
+        image: "dashboard.svg",
         path: "/dashboard",
     },
     {
         name: "Resume",
-        image: "resume.png",
+        image: "resume.svg",
         path: "/resumes",
     },
     {
         name: "Jobs",
-        image: "jobs.png",
+        image: "jobs.svg",
         path: "/vacancies",
     },
     {
         name: "Applications",
-        image: "applications.png",
+        image: "applications.svg",
         path: "/applications",
     },
     {
         name: "Analytics",
-        image: "analytics.png",
+        image: "analytics.svg",
         path: "/analytics",
     },
     {
         name: "AI Assistant",
-        image: "ai.png",
+        image: "ai.svg",
         path: "/assistant",
     },
     {
         name: "Notifications",
-        image: "notif.png",
+        image: "notif.svg",
         path: "/notifications",
     },
     {
         name: "Settings",
-        image: "settings.png",
+        image: "settings.svg",
         path: "/settings",
     },
 ]

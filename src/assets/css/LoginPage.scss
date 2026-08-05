@@ -1,15 +1,17 @@
 $font-main: "Manrope", sans-serif;
 
 :root {
-  --page-background: #0f172a;
-  --card-background: #192740;
-  --input-background: #0f192c;
+  --page-background: #edf7ec;
+  --card-background: #fbfff9;
+  --input-background: #ffffff;
 
-  --text-main: #f8fafc;
-  --text-secondary: #94a3b8;
+  --text-main: #26352a;
+  --text-secondary: #687763;
 
-  --blue: #2563eb;
-  --purple: #8b5cf6;
+  --blue: #8fca93;
+  --purple: #6aa572;
+  --border-soft: #c4ddbd;
+  --accent-soft: #e3f2dc;
 }
 
 * {
@@ -19,6 +21,7 @@ $font-main: "Manrope", sans-serif;
 body {
   margin: 0;
   font-family: $font-main;
+  background: var(--page-background);
 }
 
 .login-page {
@@ -36,33 +39,11 @@ body {
 
   &::before,
   &::after {
-    content: "";
-
-    position: absolute;
-    width: 22rem;
-    height: 22rem;
-
-    border-radius: 50%;
-    filter: blur(7rem);
-    opacity: 0.2;
-
-    pointer-events: none;
-  }
-
-  &::before {
-    top: -8rem;
-    left: -8rem;
-    background: var(--blue);
-  }
-
-  &::after {
-    right: -7rem;
-    bottom: -10rem;
-    background: var(--purple);
+    display: none;
   }
 }
 
-.brand {
+.login-page > .brand {
   position: absolute;
   top: 1.5rem;
   left: 2.5rem;
@@ -77,18 +58,20 @@ body {
   font-weight: 700;
   
   &__logo {
-    width: 2rem;
+    width: 2.2rem;
     cursor: pointer;
-    border: none;
-    height: 2rem;
+    height: 2.2rem;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--blue), var(--purple));
+    border: 0.0625rem solid var(--border-soft);
+    border-radius: 0.6rem;
+    background: var(--blue);
+    box-shadow: 0 0.5rem 1.2rem rgba(91, 127, 79, 0.14);
 
+    color: var(--text-main);
     font-size: 0.85rem;
     font-weight: 600;
   }
@@ -98,19 +81,19 @@ body {
   position: relative;
   z-index: 1;
 
-  width: min(100%, 24.5rem);
+  width: min(100%, 25rem);
   min-height: 28rem;
-  padding: 1.6rem 2.2rem;
+  padding: 1.8rem 2.2rem;
 
   display: flex;
   flex-direction: column;
   align-items: center;
 
-  border: 0.0625rem solid #334155;
-  border-radius: 1.1rem;
+  border: 0.0625rem solid var(--border-soft);
+  border-radius: 0.75rem;
   background: var(--card-background);
 
-  box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.2);
+  box-shadow: 0 1rem 2.5rem rgba(91, 127, 79, 0.12);
 }
 
 .welcome-badge {
@@ -118,14 +101,15 @@ body {
   padding: 0.35rem 0.7rem;
   margin-bottom: 1rem;
 
-  border: 0.0625rem solid var(--purple);
-  border-radius: 2rem;
-  background: rgba(139, 92, 246, 0.08);
+  border: 0.0625rem solid #b8d9ae;
+  border-radius: 0.6rem;
+  background: var(--accent-soft);
 
-  color: var(--purple);
+  color: #46623f;
   text-align: center;
   font-size: 0.7rem;
   font-weight: 600;
+  letter-spacing: 0.05rem;
 }
 
 .login-card__heading {
@@ -148,7 +132,7 @@ body {
   }
 }
 
-form {
+.login-card form {
   width: 100%;
 
   display: flex;
@@ -160,7 +144,7 @@ form {
     flex-direction: column;
     gap: 0.6rem;
 
-    color: #cbd5e1;
+    color: #42523f;
     font-size: 0.9rem;
   }
 
@@ -169,8 +153,8 @@ form {
     height: 2.7rem;
     padding: 0 0.9rem;
 
-    border: 0.0625rem solid #334155;
-    border-radius: 0.55rem;
+    border: 0.0625rem solid var(--border-soft);
+    border-radius: 0.6rem;
     outline: none;
 
     background: var(--input-background);
@@ -180,24 +164,26 @@ form {
     font-size: 0.8rem;
 
     &::placeholder {
-      color: #64748b;
+      color: #91a08b;
     }
 
     &:focus {
-      border-color: var(--purple);
+      border-color: var(--blue);
+      box-shadow: 0 0 0 0.2rem rgba(143, 202, 147, 0.2);
     }
   }
 
   button {
     width: 100%;
-    height: 2.1rem;
+    height: 2.65rem;
     margin-top: 1rem;
 
-    border: none;
-    border-radius: 0.55rem;
+    border: 0.0625rem solid #77b880;
+    border-radius: 0.6rem;
 
-    background: linear-gradient(90deg, var(--blue), var(--purple));
-    color: white;
+    background: var(--blue);
+    color: var(--text-main);
+    box-shadow: 0 0.6rem 1.2rem rgba(91, 127, 79, 0.14);
 
     font-family: inherit;
     font-size: 0.9rem;
@@ -205,8 +191,13 @@ form {
 
     cursor: pointer;
 
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+
     &:hover {
-      opacity: 0.9;
+      transform: translateY(-0.06rem);
+      box-shadow: 0 0.75rem 1.4rem rgba(91, 127, 79, 0.18);
     }
   }
 }
@@ -214,7 +205,7 @@ form {
 .register-link {
   margin-top: 1rem;
 
-  color: #3b82f6;
+  color: #3f7f4d;
   font-size: 0.7rem;
   text-decoration: none;
 
@@ -223,10 +214,10 @@ form {
   }
 }
 
-.error-message {
+.login-card > .error-message {
   margin-top: 0.8rem;
 
-  color: #f87171;
+  color: #c2412f;
   font-size: 0.7rem;
 }
 
@@ -235,7 +226,7 @@ form {
     padding: 5rem 1rem 2rem;
   }
 
-  .brand {
+  .login-page > .brand {
     top: 1.25rem;
     left: 1.25rem;
   }
