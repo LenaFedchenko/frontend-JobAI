@@ -1,7 +1,39 @@
-import { useState } from "react"
+import { useState, type ChangeEvent } from "react"
+import * as pdfjsLib from "pdfjs-dist"
+import pdfWorkerSrc from "pdfjs-dist/build/pdf.worker.min.mjs?url"
 import Sidebar from "../components/Sidebar"
 import { createResumes } from "../api/createResumes"
 import "../assets/css/ResumesCreatePage.scss"
+
+const textFileExtensions = [".txt", ".md", ".csv", ".json"]
+
+pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerSrc
+
+async function readPdfText(file: File) {
+    const data = new Uint8Array(await file.arrayBuffer())
+    const loadingTask = pdfjsLib.getDocument({ data })
+    const pdf = await loadingTask.promise
+    const pages: string[] = []
+
+    try {
+        for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
+            const page = await pdf.getPage(pageNumber)
+            const content = await page.getTextContent()
+            const pageText = content.items
+                .map((item) => ("str" in item ? item.str : ""))
+                .join(" ")
+                .trim()
+
+            if (pageText) {
+                pages.push(pageText)
+            }
+        }
+    } finally {
+        await loadingTask.destroy()
+    }
+
+    return pages.join("\n\n")
+}
 
 function ResumesCreatePage() {
     const [isSidebarOpen, setIsSidebarOpen] = useState(false)
@@ -10,10 +42,61 @@ function ResumesCreatePage() {
     const [skills, setSkills] = useState("")
     const [experience, setExpirience] = useState("")
     const [error, setError] = useState("")
+    const [fileName, setFileName] = useState("")
     const [info, setInfo] = useState<Awaited<
         ReturnType<typeof createResumes>
     > | null>(null)
     const [isLoading, setIsLoading] = useState(false)
+    const [isFileLoading, setIsFileLoading] = useState(false)
+
+    async function handleResumeFile(event: ChangeEvent<HTMLInputElement>) {
+        const file = event.target.files?.[0]
+
+        if (!file) {
+            return
+        }
+
+        const loweredName = file.name.toLowerCase()
+        const isPdf = loweredName.endsWith(".pdf") ||
+            file.type === "application/pdf"
+        const isTextFile = textFileExtensions.some((extension) =>
+            loweredName.endsWith(extension),
+        ) || file.type.startsWith("text/")
+
+        setError("")
+        setInfo(null)
+        setFileName(file.name)
+
+        if (!isTextFile && !isPdf) {
+            setError("Загрузите PDF или текстовый файл")
+            event.target.value = ""
+            return
+        }
+
+        setIsFileLoading(true)
+
+        try {
+            const fileText = isPdf
+                ? await readPdfText(file)
+                : await file.text()
+
+            if (!fileText.trim()) {
+                setError("Не удалось найти текст в файле")
+                return
+            }
+
+            setText(fileText)
+
+            if (!title.trim()) {
+                setTitle(file.name.replace(/\.[^/.]+$/, ""))
+            }
+        } catch {
+            setError("Не удалось прочитать файл")
+        } finally {
+            setIsFileLoading(false)
+            event.target.value = ""
+        }
+    }
 
     async function Created() {
         setError("")
@@ -96,6 +179,23 @@ function ResumesCreatePage() {
                         )}
 
                         <div className="resume-create-form__fields">
+                            <label className="resume-create-form__field resume-create-form__field--wide resume-create-form__file">
+                                <span>Upload resume file</span>
+
+                                <input
+                                    type="file"
+                                    accept=".pdf,.txt,.md,.csv,.json,application/pdf,text/plain,text/markdown,text/csv,application/json"
+                                    onChange={handleResumeFile}
+                                    disabled={isLoading || isFileLoading}
+                                />
+
+                                <small>
+                                    {isFileLoading
+                                        ? "Reading file..."
+                                        : fileName || "PDF, TXT, MD, CSV or JSON"}
+                                </small>
+                            </label>
+
                             <label className="resume-create-form__field resume-create-form__field--wide">
                                 <span>Resume title</span>
 

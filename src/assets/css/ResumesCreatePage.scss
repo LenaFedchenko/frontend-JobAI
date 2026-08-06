@@ -189,6 +189,40 @@ $font-family: "Manrope", sans-serif;
     }
 }
 
+.resume-create-form__file {
+    input[type="file"] {
+        height: auto;
+        min-height: 3rem;
+        padding: 0.65rem 1rem;
+        cursor: pointer;
+
+        &::file-selector-button {
+            min-height: 2rem;
+            margin-right: 0.8rem;
+            padding: 0 0.75rem;
+
+            border: 0.0625rem solid #77b880;
+            border-radius: 0.45rem;
+            background: $accent-soft;
+            color: $text-color;
+
+            font: inherit;
+            font-size: 0.85rem;
+            font-weight: 700;
+
+            cursor: pointer;
+        }
+    }
+
+    small {
+        overflow-wrap: anywhere;
+        color: #49794f;
+        font-size: 0.8rem;
+        font-weight: 600;
+        line-height: 1.4;
+    }
+}
+
 .resume-create-form__submit {
     width: 100%;
     min-height: 3rem;
