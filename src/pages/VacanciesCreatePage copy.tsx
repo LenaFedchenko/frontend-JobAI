@@ -9,7 +9,7 @@ function VacanciesCreatePage() {
     const [company, setCompany] = useState("")
     const [description, setDescription] = useState("")
     const [requirements, setRequirements] = useState("")
-    const [salary, setSalary] = useState<number>()
+    const [salary, setSalary] = useState("")
     const [location, setLocation] = useState("")
     const [work_format, setWorkFormat] = useState("")
     const [error, setError] = useState("")
@@ -21,9 +21,23 @@ function VacanciesCreatePage() {
     async function Created() {
         setError("")
         setIsLoading(true)
+
+        if (salary.trim() === "") {
+            setError("Введите зарплату")
+            setIsLoading(false)
+            return
+        }
+
+        const salaryNumber = Number(salary)
+
+        if (!Number.isFinite(salaryNumber)) {
+            setError("Введите корректную зарплату")
+            setIsLoading(false)
+            return
+        }
         
         try {
-            const created = await createVacancy(title, company, description, requirements, salary, location, work_format)
+            const created = await createVacancy(title, company, description, requirements, salaryNumber, location, work_format)
             setInfo(created)
         } catch (error) {
             if (error instanceof Error) {
@@ -34,10 +48,6 @@ function VacanciesCreatePage() {
         } finally {
             setIsLoading(false)
         }
-    }
-    if (salary === null) {
-        setError("Введите зарплату")
-        return
     }
     return (
         <main className={`page vacancy-create-page ${
@@ -132,7 +142,7 @@ function VacanciesCreatePage() {
                     value={salary}
                     placeholder="Enter monthly salary"
                     onChange={(event) => {
-                        setSalary(Number(event.target.value))
+                        setSalary(event.target.value)
                     }}
                 />
             </span>
